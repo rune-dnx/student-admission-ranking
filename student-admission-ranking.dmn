@@ -139,14 +139,24 @@
     <variable id="_e8cdb727-0f2e-4ab9-85cd-b1f3f0000d30" name="StudentAdmissionRankingRequest" typeRef="tStudentAdmissionRankingRequest" />
   </inputData>
   <dmndi:DMNDI>
-    <dmndi:DMNDiagram id="_ab38cbcb-5e9a-461f-b636-bbc7970e0553" name="DRD">
-      <dmndi:DMNShape dmnElementRef="id_input_student_admission_ranking_request">
+    <dmndi:DMNDiagram id="_ab38cbcb-5e9a-461f-b636-bbc7970e0553" name="DRD" useAlternativeInputDataShape="false">
+      <di:extension>
+        <kie:ComponentsWidthsExtension>
+          <kie:ComponentWidths dmnElementRef="_3ffa00a5-e081-477e-851c-b72027245830">
+            <kie:width>100</kie:width>
+            <kie:width>100</kie:width>
+            <kie:width>100</kie:width>
+            <kie:width>272</kie:width>
+          </kie:ComponentWidths>
+        </kie:ComponentsWidthsExtension>
+      </di:extension>
+      <dmndi:DMNShape dmnElementRef="id_input_student_admission_ranking_request" id="_08B012E4-AE13-4058-97BB-1117E3BA6277">
         <dc:Bounds x="60" y="60" width="160" height="80" />
       </dmndi:DMNShape>
-      <dmndi:DMNShape dmnElementRef="id_decision_admission_rank">
+      <dmndi:DMNShape dmnElementRef="id_decision_admission_rank" id="_672CDFA8-C525-49A9-BC7A-AE9288FE90DD">
         <dc:Bounds x="300" y="60" width="160" height="80" />
       </dmndi:DMNShape>
-      <dmndi:DMNEdge dmnElementRef="id_req_admission_rank_from_request">
+      <dmndi:DMNEdge dmnElementRef="id_req_admission_rank_from_request" id="_2653B725-4567-4454-981A-EE98B915F31D">
         <di:waypoint x="220" y="100" />
         <di:waypoint x="300" y="100" />
       </dmndi:DMNEdge>
