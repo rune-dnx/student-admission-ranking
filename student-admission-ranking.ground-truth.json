@@ -1,0 +1,155 @@
+{
+  "$schema": "https://sensible.no/schemas/ground-truth-contract/v0.1",
+  "_description": "Ranks a student's admission probability as High, Medium, or Low based on class rank, arts and athletics participation, and community service participation.",
+  "_naming_style": "raw",
+  "contract_instructions_to_ai": [
+    "You MUST use exactly the type names, field names, and output names declared. No renaming, prefixing, flattening.",
+    "You MUST use the reason_catalog strings verbatim — no paraphrasing.",
+    "You MUST preserve the evaluation_contract short-circuit order.",
+    "For FEEL age calculations use years and months duration(start, end).years — not (today() - date(x)).years, not years between.",
+    "For contract fields marked nullable: true, omit allowedValues in the itemDefinition so null passes boundary type-check.",
+    "If the policy requires something the contract cannot accommodate, ask a clarification question before generating."
+  ],
+  "evaluation_contract": {
+    "_note": "First-match short-circuit: High rules checked before Medium before Low",
+    "check_sequence": [
+      "High: Top10Pct + (Outstanding or Participated) in Arts/Athletics + (Outstanding or Participated) in Community Service",
+      "High: TopThird + Outstanding in Arts/Athletics + Outstanding in Community Service",
+      "Medium: TopThird + one Outstanding and one Participated across Arts/Athletics and Community Service",
+      "Low: all other combinations"
+    ],
+    "order": "short_circuit_first_match"
+  },
+  "input": {
+    "name": "StudentAdmissionRankingRequest",
+    "type": "StudentAdmissionRankingRequest"
+  },
+  "outputs": {
+    "AdmissionRank": {
+      "type": "string"
+    }
+  },
+  "policy": {
+    "id": "student-admission-ranking"
+  },
+  "reason_catalog": [
+    "Top10Pct rank with qualifying Arts/Athletics and Community Service",
+    "TopThird rank with Outstanding in both Arts/Athletics and Community Service",
+    "TopThird rank with one Outstanding and one Participated across Arts/Athletics and Community Service",
+    "Insufficient rank or activity combination for High or Medium ranking"
+  ],
+  "scenarios": [
+    {
+      "expected": {
+        "AdmissionRank": "High"
+      },
+      "id": "row-001",
+      "inputs": {
+        "ArtsAndAthletics": "Outstanding",
+        "ClassRank": "Top10Pct",
+        "CommunityService": "Outstanding"
+      },
+      "label": "Row 1",
+      "source_row": 2,
+      "status": "authoritative"
+    },
+    {
+      "expected": {
+        "AdmissionRank": "High"
+      },
+      "id": "row-002",
+      "inputs": {
+        "ArtsAndAthletics": "Participated",
+        "ClassRank": "Top10Pct",
+        "CommunityService": "Participated"
+      },
+      "label": "Row 2",
+      "source_row": 3,
+      "status": "authoritative"
+    },
+    {
+      "expected": {
+        "AdmissionRank": "High"
+      },
+      "id": "row-003",
+      "inputs": {
+        "ArtsAndAthletics": "Outstanding",
+        "ClassRank": "TopThird",
+        "CommunityService": "Outstanding"
+      },
+      "label": "Row 3",
+      "source_row": 4,
+      "status": "authoritative"
+    },
+    {
+      "expected": {
+        "AdmissionRank": "Medium"
+      },
+      "id": "row-004",
+      "inputs": {
+        "ArtsAndAthletics": "Outstanding",
+        "ClassRank": "TopThird",
+        "CommunityService": "Participated"
+      },
+      "label": "Row 4",
+      "source_row": 5,
+      "status": "authoritative"
+    },
+    {
+      "expected": {
+        "AdmissionRank": "Medium"
+      },
+      "id": "row-005",
+      "inputs": {
+        "ArtsAndAthletics": "Participated",
+        "ClassRank": "TopThird",
+        "CommunityService": "Outstanding"
+      },
+      "label": "Row 5",
+      "source_row": 6,
+      "status": "authoritative"
+    },
+    {
+      "expected": {
+        "AdmissionRank": "Low"
+      },
+      "id": "row-006",
+      "inputs": {
+        "ArtsAndAthletics": "Participated",
+        "ClassRank": "TopThird",
+        "CommunityService": "Participated"
+      },
+      "label": "Row 6",
+      "source_row": 7,
+      "status": "authoritative"
+    }
+  ],
+  "types": {
+    "StudentAdmissionRankingRequest": {
+      "fields": {
+        "ArtsAndAthletics": {
+          "allowed_values": [
+            "Outstanding",
+            "Participated"
+          ],
+          "type": "string"
+        },
+        "ClassRank": {
+          "allowed_values": [
+            "Top10Pct",
+            "TopThird"
+          ],
+          "type": "string"
+        },
+        "CommunityService": {
+          "allowed_values": [
+            "Outstanding",
+            "Participated"
+          ],
+          "type": "string"
+        }
+      },
+      "kind": "structure"
+    }
+  }
+}
