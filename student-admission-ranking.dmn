@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<definitions xmlns="https://www.omg.org/spec/DMN/20240513/MODEL/" xmlns:dmndi="https://www.omg.org/spec/DMN/20230324/DMNDI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" xmlns:di="http://www.omg.org/spec/DMN/20180521/DI/" xmlns:kie="https://kie.org/dmn/extensions/1.0" expressionLanguage="https://www.omg.org/spec/DMN/20240513/FEEL/" namespace="https://kie.org/dmn/_3ca894d2-9a6d-4605-9967-02df60f216c2" id="_fbb4c90f-7cf7-4dfa-9ad0-a3cca96763a9" name="student-admission-ranking">
+  <itemDefinition id="id_type_class_rank" name="tClassRank">
+    <typeRef>string</typeRef>
+    <allowedValues id="_8fa8bb4e-74d2-4124-8e66-0b782030ee8a">
+      <text>&quot;Top10Pct&quot;, &quot;TopThird&quot;</text>
+    </allowedValues>
+  </itemDefinition>
+  <itemDefinition id="id_type_arts_and_athletics" name="tArtsAndAthletics">
+    <typeRef>string</typeRef>
+    <allowedValues id="_555d115b-713d-4f98-8dcb-243390cdb01c">
+      <text>&quot;Outstanding&quot;, &quot;Participated&quot;</text>
+    </allowedValues>
+  </itemDefinition>
+  <itemDefinition id="id_type_community_service" name="tCommunityService">
+    <typeRef>string</typeRef>
+    <allowedValues id="_eb184220-623e-4933-989b-ad3a7dd3891b">
+      <text>&quot;Outstanding&quot;, &quot;Participated&quot;</text>
+    </allowedValues>
+  </itemDefinition>
+  <itemDefinition id="id_type_student_admission_ranking_request" name="tStudentAdmissionRankingRequest">
+    <itemComponent id="_ad6d9517-a860-407f-a0ec-8e3305fc2c0b" name="ClassRank">
+      <typeRef>tClassRank</typeRef>
+    </itemComponent>
+    <itemComponent id="_6c067dae-c2b4-4102-819a-c214bb869ed6" name="ArtsAndAthletics">
+      <typeRef>tArtsAndAthletics</typeRef>
+    </itemComponent>
+    <itemComponent id="_a748f32f-90eb-4f8a-bf05-7e26af190498" name="CommunityService">
+      <typeRef>tCommunityService</typeRef>
+    </itemComponent>
+  </itemDefinition>
+  <itemDefinition id="id_type_admission_rank" name="tAdmissionRank">
+    <typeRef>string</typeRef>
+    <allowedValues id="_08bc5cff-00e7-4b06-a217-b54f11795623">
+      <text>&quot;High&quot;, &quot;Medium&quot;, &quot;Low&quot;</text>
+    </allowedValues>
+  </itemDefinition>
+  <decision id="id_decision_admission_rank" name="Admission Rank">
+    <description>Ranks a student&apos;s admission probability as High, Medium, or Low based on class rank, arts and athletics participation, and community service participation.</description>
+    <variable id="_a936d508-61ef-49aa-a162-04ff7544ba59" name="Admission Rank" typeRef="tAdmissionRank" />
+    <informationRequirement id="id_req_admission_rank_from_request">
+      <requiredInput href="#id_input_student_admission_ranking_request" />
+    </informationRequirement>
+    <decisionTable id="_3ffa00a5-e081-477e-851c-b72027245830" hitPolicy="PRIORITY" outputLabel="Admission Rank">
+      <input id="_b1e72ec6-c0a5-4703-9535-2e08e5c9492e">
+        <inputExpression id="_216e09fa-fac0-4ad5-bcfd-c616eff6225b" typeRef="string">
+          <text>StudentAdmission RankingRequest.ClassRank</text>
+        </inputExpression>
+      </input>
+      <input id="_5652a6b5-664f-4b40-95a9-9a8118dcd2f8">
+        <inputExpression id="_e2b78a9a-4470-4ed3-88ff-bf4531f0a0d3" typeRef="string">
+          <text>StudentAdmission RankingRequest.ArtsAndAthletics</text>
+        </inputExpression>
+      </input>
+      <input id="_8bc1f505-623d-4c8d-a532-385a63c3adce">
+        <inputExpression id="_e6e95bb1-3e20-4f3c-a60b-d3d5dfca6338" typeRef="string">
+          <text>StudentAdmission RankingRequest.CommunityService</text>
+        </inputExpression>
+      </input>
+      <output id="_b7505fde-16a6-4c3e-86bd-54c9a3737512">
+        <outputValues id="_cb85c507-5927-4f69-94d5-555568f0a475">
+          <text>&quot;High&quot;, &quot;Medium&quot;, &quot;Low&quot;</text>
+        </outputValues>
+      </output>
+      <rule id="_7460f249-3555-4b72-956f-56cafea63a6b">
+        <inputEntry id="_076ef58f-2447-437d-a447-5b47332206c9">
+          <text>&quot;Top10Pct&quot;</text>
+        </inputEntry>
+        <inputEntry id="_64b6efab-7550-4700-8c42-5495f765cebd">
+          <text>&quot;Outstanding&quot;,&quot;Participated&quot;</text>
+        </inputEntry>
+        <inputEntry id="_5f8c6104-dbb9-4323-b948-1a6629384e98">
+          <text>&quot;Outstanding&quot;,&quot;Participated&quot;</text>
+        </inputEntry>
+        <outputEntry id="_3eb55df7-dc25-4606-b771-654318b36ecb">
+          <text>&quot;High&quot;</text>
+        </outputEntry>
+      </rule>
+      <rule id="_8e642ae9-83ff-41ba-96b1-5dde3235e02c">
+        <inputEntry id="_7973ee18-2a8b-4180-9af4-35383372d16c">
+          <text>&quot;TopThird&quot;</text>
+        </inputEntry>
+        <inputEntry id="_30c20f92-cd41-4c38-aaf8-1a90ddef7841">
+          <text>&quot;Outstanding&quot;</text>
+        </inputEntry>
+        <inputEntry id="_0f743dc3-3ffd-46df-b731-2551820ba926">
+          <text>&quot;Outstanding&quot;</text>
+        </inputEntry>
+        <outputEntry id="_6c73f83c-ce21-4643-815a-eb7bf4172736">
+          <text>&quot;High&quot;</text>
+        </outputEntry>
+      </rule>
+      <rule id="_6e8ee477-e9e9-42b8-b988-e6bedff40f0b">
+        <inputEntry id="_04c33e85-5812-4141-8df1-697c1acb4b84">
+          <text>&quot;TopThird&quot;</text>
+        </inputEntry>
+        <inputEntry id="_afaea727-17e4-4cf5-8d91-3bd2c2e2ef4c">
+          <text>&quot;Outstanding&quot;</text>
+        </inputEntry>
+        <inputEntry id="_dae5608d-528a-4e85-8f7e-f7e84eb30715">
+          <text>&quot;Participated&quot;</text>
+        </inputEntry>
+        <outputEntry id="_ff67be37-7115-4fdf-9842-11476bf27fad">
+          <text>&quot;Medium&quot;</text>
+        </outputEntry>
+      </rule>
+      <rule id="_9752c87a-bc02-472d-b0a9-afa27787ea45">
+        <inputEntry id="_a59939f0-1e55-48e2-bb48-98035a612c33">
+          <text>&quot;TopThird&quot;</text>
+        </inputEntry>
+        <inputEntry id="_379623ae-d022-40af-af74-56cc02f8210d">
+          <text>&quot;Participated&quot;</text>
+        </inputEntry>
+        <inputEntry id="_74f340ac-ea95-4a35-9f62-b37328affb1a">
+          <text>&quot;Outstanding&quot;</text>
+        </inputEntry>
+        <outputEntry id="_64ce5364-7a8f-4e75-be7b-bf6290dd732e">
+          <text>&quot;Medium&quot;</text>
+        </outputEntry>
+      </rule>
+      <rule id="_3ba26783-c86c-460e-99e1-0a9373a6ae13">
+        <inputEntry id="_68d533e7-a84a-4043-8631-f1412d9ce2fe">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="_0a70658c-fd55-4204-89c2-588268839291">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="_30e3cb09-da5a-4bde-821f-594cd2fff445">
+          <text>-</text>
+        </inputEntry>
+        <outputEntry id="_1ea0211c-e66d-4377-a621-a71167a4a39a">
+          <text>&quot;Low&quot;</text>
+        </outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <inputData id="id_input_student_admission_ranking_request" name="StudentAdmissionRankingRequest">
+    <description>Student admission ranking request containing ClassRank, ArtsAndAthletics, and CommunityService</description>
+    <variable id="_e8cdb727-0f2e-4ab9-85cd-b1f3f0000d30" name="StudentAdmissionRankingRequest" typeRef="tStudentAdmissionRankingRequest" />
+  </inputData>
+  <dmndi:DMNDI>
+    <dmndi:DMNDiagram id="_ab38cbcb-5e9a-461f-b636-bbc7970e0553" name="DRD">
+      <dmndi:DMNShape dmnElementRef="id_input_student_admission_ranking_request">
+        <dc:Bounds x="60" y="60" width="160" height="80" />
+      </dmndi:DMNShape>
+      <dmndi:DMNShape dmnElementRef="id_decision_admission_rank">
+        <dc:Bounds x="300" y="60" width="160" height="80" />
+      </dmndi:DMNShape>
+      <dmndi:DMNEdge dmnElementRef="id_req_admission_rank_from_request">
+        <di:waypoint x="220" y="100" />
+        <di:waypoint x="300" y="100" />
+      </dmndi:DMNEdge>
+    </dmndi:DMNDiagram>
+  </dmndi:DMNDI>
+</definitions>
