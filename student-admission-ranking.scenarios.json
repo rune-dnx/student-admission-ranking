@@ -1,0 +1,100 @@
+{
+  "version": "2",
+  "scenarios": [
+    {
+      "id": "contract-1777110282993",
+      "name": "Contract scenarios (6)",
+      "savedAt": "2026-04-25T09:44:42.993Z",
+      "inputs": [
+        {
+          "__rowId": "row-001",
+          "__description": "Row 1",
+          "ArtsAndAthletics": "Outstanding",
+          "ClassRank": "Top10Pct",
+          "CommunityService": "Outstanding"
+        },
+        {
+          "__rowId": "row-002",
+          "__description": "Row 2",
+          "ArtsAndAthletics": "Participated",
+          "ClassRank": "Top10Pct",
+          "CommunityService": "Participated"
+        },
+        {
+          "__rowId": "row-003",
+          "__description": "Row 3",
+          "ArtsAndAthletics": "Outstanding",
+          "ClassRank": "TopThird",
+          "CommunityService": "Outstanding"
+        },
+        {
+          "__rowId": "row-004",
+          "__description": "Row 4",
+          "ArtsAndAthletics": "Outstanding",
+          "ClassRank": "TopThird",
+          "CommunityService": "Participated"
+        },
+        {
+          "__rowId": "row-005",
+          "__description": "Row 5",
+          "ArtsAndAthletics": "Participated",
+          "ClassRank": "TopThird",
+          "CommunityService": "Outstanding"
+        },
+        {
+          "__rowId": "row-006",
+          "__description": "Row 6",
+          "ArtsAndAthletics": "Participated",
+          "ClassRank": "TopThird",
+          "CommunityService": "Participated"
+        }
+      ],
+      "expected": {
+        "row-001": {
+          "AdmissionRank": {
+            "value": "High",
+            "isExpression": false
+          }
+        },
+        "row-002": {
+          "AdmissionRank": {
+            "value": "High",
+            "isExpression": false
+          }
+        },
+        "row-003": {
+          "AdmissionRank": {
+            "value": "High",
+            "isExpression": false
+          }
+        },
+        "row-004": {
+          "AdmissionRank": {
+            "value": "Medium",
+            "isExpression": false
+          }
+        },
+        "row-005": {
+          "AdmissionRank": {
+            "value": "Medium",
+            "isExpression": false
+          }
+        },
+        "row-006": {
+          "AdmissionRank": {
+            "value": "Low",
+            "isExpression": false
+          }
+        }
+      },
+      "results": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ]
+}
